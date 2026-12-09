@@ -1,0 +1,91 @@
+{
+  "apiVersion": 2,
+  "name": "aeon",
+  "displayName": "AEON",
+  "version": "1.0.0",
+  "description": {
+    "en": "AEON's orb, what AEON last said in the house, and the day's appointments.",
+    "de": "AEONs Orb, was AEON zuletzt im Haus gesagt hat, und die Termine des Tages."
+  },
+  "author": "MagicMirror⁴",
+  "secrets": [
+    {
+      "key": "token",
+      "env": "AEON_MIRROR_TOKEN",
+      "label": {
+        "en": "Device token (optional)",
+        "de": "Geräte-Token (optional)"
+      },
+      "exposeToRenderer": false
+    }
+  ],
+  "provides": [
+    "data:aeon"
+  ],
+  "config": {
+    "cortexUrl": {
+      "type": "string",
+      "default": "http://127.0.0.1:8010",
+      "description": {
+        "en": "Address of AEON's Cortex on the home network",
+        "de": "Adresse von AEONs Cortex im Heimnetz"
+      }
+    },
+    "token": {
+      "type": "string",
+      "default": "",
+      "description": {
+        "en": "Token of a paired device (POST /v1/pairing). Without a token the mirror shows only what the whole household may see; with one it shows that person's appointments too.",
+        "de": "Token eines gekoppelten Geräts (POST /v1/pairing). Ohne Token zeigt der Spiegel nur, was der ganze Haushalt sehen darf; mit Token auch die Termine dieser Person."
+      }
+    },
+    "showOrb": {
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "en": "Show AEON's orb",
+        "de": "AEONs Orb anzeigen"
+      }
+    },
+    "maxSaid": {
+      "type": "number",
+      "default": 3,
+      "min": 0,
+      "max": 8,
+      "description": {
+        "en": "How many of AEON's latest sentences to show",
+        "de": "Wie viele von AEONs letzten Sätzen angezeigt werden"
+      }
+    },
+    "maxEntries": {
+      "type": "number",
+      "default": 4,
+      "min": 0,
+      "max": 10,
+      "description": {
+        "en": "How many appointments to show",
+        "de": "Wie viele Termine angezeigt werden"
+      }
+    },
+    "days": {
+      "type": "number",
+      "default": 1,
+      "min": 1,
+      "max": 7,
+      "description": {
+        "en": "How many days ahead to show appointments",
+        "de": "Wie viele Tage voraus Termine gezeigt werden"
+      }
+    },
+    "updateInterval": {
+      "type": "number",
+      "default": 60000,
+      "min": 15000,
+      "description": {
+        "en": "Update interval in milliseconds",
+        "de": "Aktualisierungsintervall in Millisekunden"
+      }
+    }
+  },
+  "privacyLevel": "personal"
+}

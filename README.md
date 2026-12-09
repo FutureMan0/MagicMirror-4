@@ -145,6 +145,7 @@ is turned on in the web interface.
 | **Gitea** | The same for Gitea or Forgejo, plus the contribution heatmap | Address of the instance and a token; self-signed certificates are allowed if turned on |
 | **Unraid** | Array, disk temperatures, parity, Docker containers | Unraid 7, *Settings → Management Access → Developer Options* turned on, key via `unraid-api apikey --create` |
 | **Home Assistant** | States of selected entities, switchable from your phone | Address and a long-lived access token (at the very bottom of your HA profile) |
+| **AEON** | AEON's orb, what the assistant last said in the house, the day's appointments | Address of AEON's Cortex on the home network; optional paired-device token for personal appointments |
 
 The modules that talk to an outside API are built on the same foundation:
 on-disk cache, growing back-off on errors, one fetch for all displays. After a
